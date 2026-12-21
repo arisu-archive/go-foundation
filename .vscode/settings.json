@@ -1,0 +1,10 @@
+{
+  "go.lintTool": "golangci-lint-v2",
+  "go.lintFlags": [
+    "--fix"
+  ],
+  "gopls": {
+    "formatting.local": "github.com/arisu-archive/go-foundation",
+    "formatting.gofumpt": true
+  }
+}

@@ -1,0 +1,40 @@
+# Build and coverage output
+/bin/
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+coverage.html
+*.test
+*.prof
+*.pprof
+vendor/
+
+# Git merge backups
+*.orig
+
+# Local secrets and hook overrides
+.env
+.env.*
+!.env.example
+.lefthook-local.yml
+
+# OS and editor state
+.DS_Store
+Thumbs.db
+.idea/*
+!.idea/codeStyles
+!.idea/runConfigurations
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Go workspace files generated for local experiments
+go.work
+go.work.sum
