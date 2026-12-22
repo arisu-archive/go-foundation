@@ -19,7 +19,14 @@
 
 `task hooks:install` enables Lefthook across five lifecycle stages:
 
-- `pre-commit` (parallel): conflict/whitespace check, >1 MiB staged file guard, `gitleaks` staged secret scan, `.editorconfig` check, staged Go formatting, `go vet`, `go.mod` check, `.golangci.yml` / `lefthook.yml` schema validation, and `actionlint` / `pinact` workflow checks.
+- `pre-commit` (parallel): conflict/whitespace check, >1 MiB staged file guard, `gitleaks` staged secret scan, `.editorconfig` check, staged Go formatting, `go vet`, all linters (`task lint`), `go.mod` check, `.golangci.yml` / `lefthook.yml` schema validation, and `actionlint` / `pinact` workflow checks.
 - `commit-msg`: Conventional Commits format check (for example, `feat: add task` or `fix(ci): pin workflow`).
 - `pre-push` (parallel): full local CI gate (`build`, `fmt:check`, `vet`, `vet:cross`, `lint`, `mod:check`, `hooks:check`, `editorconfig:check`, `actions:lint`, `actions:pin:check`, `secrets:check`, `test:race`).
 - `post-merge` / `post-checkout`: runs `go mod download` whenever `go.mod` or `go.sum` changes. A new worktree skips it, and Go downloads modules on demand.
+
+`git commit` is refused while `task lint` finds something. The check runs when a
+Go file, `go.mod`, `go.sum` or `.golangci.yml` is staged. It reads the whole
+working tree, so unfinished work that you did not stage can also stop a commit.
+Put that work aside with `git stash push --keep-index --include-untracked`,
+commit, then run `git stash pop`. Merge commits and rebases skip `pre-commit`,
+and `pre-push` checks them.

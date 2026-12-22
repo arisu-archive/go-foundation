@@ -23,6 +23,10 @@ pre-commit:
     vet:
       glob: '*.go'
       run: task vet
+    lint:
+      glob: '{go.mod,go.sum,.golangci.yml,.golangci.yaml,*.go}'
+      run: task lint
+      fail_text: Fix the findings above, stage the fix and commit again. A finding can be in a file that you did not stage.
     mod-check:
       glob: '{go.mod,go.sum,*.go}'
       run: task mod:check
