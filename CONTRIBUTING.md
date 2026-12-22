@@ -22,4 +22,4 @@
 - `pre-commit` (parallel): conflict/whitespace check, >1 MiB staged file guard, `gitleaks` staged secret scan, `.editorconfig` check, staged Go formatting, `go vet`, `go.mod` check, `.golangci.yml` / `lefthook.yml` schema validation, and `actionlint` / `pinact` workflow checks.
 - `commit-msg`: Conventional Commits format check (for example, `feat: add task` or `fix(ci): pin workflow`).
 - `pre-push` (parallel): full local CI gate (`build`, `fmt:check`, `vet`, `vet:cross`, `lint`, `mod:check`, `hooks:check`, `editorconfig:check`, `actions:lint`, `actions:pin:check`, `secrets:check`, `test:race`).
-- `post-merge` / `post-checkout`: runs `go mod download` whenever `go.mod` or `go.sum` changes.
+- `post-merge` / `post-checkout`: runs `go mod download` whenever `go.mod` or `go.sum` changes. A new worktree skips it, and Go downloads modules on demand.
